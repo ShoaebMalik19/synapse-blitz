@@ -1,0 +1,29 @@
+# Roadmap
+
+Small, steady improvements to Synapse, one per day. Each item should be shippable on its own
+and leave `npm run lint`, `npm run typecheck` and `npm test` green. Checked items are done.
+
+## Tests
+- [x] Unit tests for budget input validation (`src/server/budget-input.ts`)
+- [ ] Unit tests for `src/server/verify.ts`
+- [ ] Unit tests for `src/server/auth.ts` session helpers
+- [ ] Unit tests for `src/server/registry.ts` worker seeding and heartbeat status
+- [ ] Unit tests for `src/server/tasks.ts` state transitions
+- [ ] Unit tests for env parsing edge cases in `src/server/env.ts`
+
+## Fixes and hardening
+- [ ] Budget: require the approval threshold to be no larger than the total x402 budget
+- [ ] API: return consistent error shapes for validation failures across routes
+- [ ] Orchestrator: log a clear message when a worker lease expires
+- [ ] Planner: cap and trim very long LLM notes before storing them
+
+## Features
+- [ ] `npm run status`: add a `--json` flag for scripting
+- [ ] Dashboard: show the time since each worker's last heartbeat
+- [ ] Result page: copy-to-clipboard for the final briefing
+- [ ] Workflows list: filter by status
+
+## Docs
+- [ ] CONTRIBUTING.md with setup, scripts and test commands
+- [ ] Document every `.env.example` variable in one table
+- [ ] Add a short troubleshooting section to README.md
