@@ -8,7 +8,7 @@ and leave `npm run lint`, `npm run typecheck` and `npm test` green. Checked item
 - [x] Unit tests for `src/server/verify.ts`
 - [x] Unit tests for `src/server/auth.ts` session helpers
 - [x] Unit tests for `src/server/registry.ts` worker seeding and eligibility
-- [ ] Unit tests for `src/server/tasks.ts` state transitions
+- [x] Unit tests for `src/server/tasks.ts` plan storage and checkpoints
 - [ ] Unit tests for env parsing edge cases in `src/server/env.ts`
 
 ## Fixes and hardening
