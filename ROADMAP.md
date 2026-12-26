@@ -9,7 +9,7 @@ and leave `npm run lint`, `npm run typecheck` and `npm test` green. Checked item
 - [x] Unit tests for `src/server/auth.ts` session helpers
 - [x] Unit tests for `src/server/registry.ts` worker seeding and eligibility
 - [x] Unit tests for `src/server/tasks.ts` plan storage and checkpoints
-- [ ] Unit tests for env parsing edge cases in `src/server/env.ts`
+- [x] Unit tests for env parsing edge cases in `src/server/env.ts`
 
 ## Fixes and hardening
 - [ ] Budget: require the approval threshold to be no larger than the total x402 budget
