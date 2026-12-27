@@ -23,6 +23,9 @@ and leave `npm run lint`, `npm run typecheck` and `npm test` green. Checked item
 - [ ] Result page: copy-to-clipboard for the final briefing
 - [ ] Workflows list: filter by status
 
+## Maintenance
+- [x] Vitest config: use `import.meta.dirname` instead of `__dirname` (removes the Vite native-config warning)
+
 ## Docs
 - [ ] CONTRIBUTING.md with setup, scripts and test commands
 - [ ] Document every `.env.example` variable in one table
