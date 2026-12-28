@@ -18,7 +18,7 @@ and leave `npm run lint`, `npm run typecheck` and `npm test` green. Checked item
 - [ ] Planner: cap and trim very long LLM notes before storing them
 
 ## Features
-- [ ] `npm run status`: add a `--json` flag for scripting
+- [x] `npm run status`: add a `--json` flag for scripting
 - [ ] Dashboard: show the time since each worker's last heartbeat
 - [ ] Result page: copy-to-clipboard for the final briefing
 - [ ] Workflows list: filter by status

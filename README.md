@@ -148,6 +148,7 @@ Testnet funds: MON from https://faucet.monad.xyz, USDC from https://faucet.circl
 
 ```bash
 npm run status          # chain id, balances, facilitator support (never prints keys)
+npm run status -- --json   # same report as one JSON object, for scripts and CI
 npm run deploy:escrow   # deploy your own TaskEscrow → deployments/monad-testnet.json + .env
 ```
 
