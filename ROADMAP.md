@@ -15,7 +15,7 @@ and leave `npm run lint`, `npm run typecheck` and `npm test` green. Checked item
 - [ ] Budget: require the approval threshold to be no larger than the total x402 budget
 - [ ] API: return consistent error shapes for validation failures across routes
 - [ ] Orchestrator: log a clear message when a worker lease expires
-- [ ] Planner: cap and trim very long LLM notes before storing them
+- [x] Planner: cap and trim very long LLM notes before storing them (network errors now clipped like HTTP errors)
 
 ## Features
 - [x] `npm run status`: add a `--json` flag for scripting

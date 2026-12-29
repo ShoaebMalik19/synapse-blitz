@@ -289,7 +289,7 @@ export async function llmChatDetailed(system: string, user: string, json = true)
     });
   } catch (err) {
     const timedOut = (err as Error).name === "TimeoutError";
-    throw new LlmProviderError(`${p.name} request failed: ${timedOut ? "timed out after 60s" : (err as Error).message}`);
+    throw new LlmProviderError(`${p.name} request failed: ${timedOut ? "timed out after 60s" : String((err as Error).message).slice(0, 200)}`);
   }
   if (!res.ok) {
     let detail = "";

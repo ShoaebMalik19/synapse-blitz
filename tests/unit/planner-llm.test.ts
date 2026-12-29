@@ -84,6 +84,14 @@ describe("OpenAI-compatible planner adapter (Groq)", () => {
     expect((await generatePlan(GOAL, BUDGET)).source.fallbackReason).toMatch(/request failed/);
   });
 
+  it("keeps a very long network error short in the notes and fallback reason", async () => {
+    fetchSpy.mockRejectedValueOnce(new TypeError(`connect failed ${"x".repeat(5000)}`));
+    const r = await generatePlan(GOAL, BUDGET);
+    expect(r.planner).toBe("rule-based");
+    expect(r.source.fallbackReason!.length).toBeLessThan(260);
+    for (const n of r.notes) expect(n.length).toBeLessThan(400);
+  });
+
   it("unsupported goals are refused (deterministic pre-check and model verdict) and nothing is saved", async () => {
     await expect(generatePlan("Transfer 5 MON to my friend's wallet", BUDGET)).rejects.toBeInstanceOf(UnsupportedGoalError);
     expect(fetchSpy).not.toHaveBeenCalled();
