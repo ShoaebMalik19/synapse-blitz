@@ -37,7 +37,14 @@ export function promoteReady(workflowId: string, db: DB = getDb()) {
 export function expireLeases(workflowId: string, db: DB = getDb(), at = now()) {
   const tasks = getTasks(workflowId, db).filter((t) => ACTIVE_TASK_STATES.includes(t.status) && t.lease_expires_at !== null && t.lease_expires_at < at);
   for (const t of tasks) {
-    emit(workflowId, "lease.expired", `Heartbeat lost from ${t.current_worker}; lease expired`, { taskId: t.task_id, workerId: t.current_worker ?? undefined, level: "error", db });
+    const overdueSec = ((at - t.lease_expires_at!) / 1000).toFixed(1);
+    const worker = t.current_worker ?? "unknown worker";
+    emit(
+      workflowId,
+      "lease.expired",
+      `Heartbeat lost from ${worker} on "${t.title}" (attempt ${t.attempts}); lease expired ${overdueSec}s ago`,
+      { taskId: t.task_id, workerId: t.current_worker ?? undefined, level: "error", db },
+    );
     if (t.current_worker) db.prepare(`UPDATE workers SET status='OFFLINE' WHERE id=? AND (last_heartbeat IS NULL OR last_heartbeat < ?)`).run(t.current_worker, at - env().LEASE_MS);
     failAttempt(db, t, t.current_attempt_id!, "lease expired (worker heartbeat lost)", t.current_worker);
   }
