@@ -20,7 +20,7 @@ and leave `npm run lint`, `npm run typecheck` and `npm test` green. Checked item
 ## Features
 - [x] `npm run status`: add a `--json` flag for scripting
 - [ ] Dashboard: show the time since each worker's last heartbeat
-- [ ] Result page: copy-to-clipboard for the final briefing
+- [x] Result page: copy-to-clipboard for the final briefing
 - [ ] Workflows list: filter by status
 
 ## Maintenance

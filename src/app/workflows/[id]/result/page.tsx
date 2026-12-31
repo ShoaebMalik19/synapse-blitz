@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, BadgeCheck, CircleDollarSign, Download, Landmark, Library, Link2, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Check, CircleDollarSign, Copy, Download, Landmark, Library, Link2, ShieldCheck, Users } from "lucide-react";
 import { EvidenceChain } from "@/components/evidence";
 import { Nav } from "@/components/nav";
 import { deriveStory, StoryStepper } from "@/components/story";
@@ -71,9 +71,12 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
           </div>
         </div>
         {r.report && (
-          <a href={`/api/workflows/${id}/result?format=md`} className="inline-flex h-10 items-center gap-2 rounded-[4px] border border-line-strong bg-surface px-4 text-sm font-medium hover:border-fg/40">
-            <Download className="size-4" /> Download Markdown
-          </a>
+          <div className="flex flex-wrap items-center gap-2">
+            <CopyMarkdown markdown={r.report.markdown} />
+            <a href={`/api/workflows/${id}/result?format=md`} className="inline-flex h-10 items-center gap-2 rounded-[4px] border border-line-strong bg-surface px-4 text-sm font-medium hover:border-fg/40">
+              <Download className="size-4" /> Download Markdown
+            </a>
+          </div>
         )}
       </div>
 
@@ -287,5 +290,31 @@ function Shell({ children }: { children: React.ReactNode }) {
       <Nav />
       <main className="mx-auto max-w-[1400px] space-y-5 px-4 py-8 sm:px-6">{children}</main>
     </div>
+  );
+}
+
+/** Copies the report's Markdown to the clipboard and confirms briefly. */
+function CopyMarkdown({ markdown }: { markdown: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+  useEffect(() => {
+    if (state === "idle") return;
+    const t = setTimeout(() => setState("idle"), 2000);
+    return () => clearTimeout(t);
+  }, [state]);
+  const copy = () =>
+    navigator.clipboard
+      .writeText(markdown)
+      .then(() => setState("copied"))
+      .catch(() => setState("failed"));
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-live="polite"
+      className="inline-flex h-10 items-center gap-2 rounded-[4px] border border-line-strong bg-surface px-4 text-sm font-medium hover:border-fg/40"
+    >
+      {state === "copied" ? <Check className="size-4" /> : <Copy className="size-4" />}
+      {state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : "Copy Markdown"}
+    </button>
   );
 }
