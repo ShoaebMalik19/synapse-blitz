@@ -81,6 +81,23 @@ export function bestRun(list: WorkflowListItem[]): WorkflowListItem | null {
   if (!done.length) return null;
   return [...done].sort((a, b) => score(b) - score(a) || b.created_at - a.created_at)[0];
 }
+/** Workflow statuses present in a list, with counts, in first-seen (newest-first) order. */
+export function statusCounts(list: Pick<WorkflowListItem, "status">[]): { status: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const w of list) counts.set(w.status, (counts.get(w.status) ?? 0) + 1);
+  return [...counts].map(([status, count]) => ({ status, count }));
+}
+
+/** Filter a workflow list by status; "ALL" keeps every workflow. */
+export function filterByStatus<T extends Pick<WorkflowListItem, "status">>(list: T[], status: string): T[] {
+  return status === "ALL" ? list : list.filter((w) => w.status === status);
+}
+
+/** The filter to apply: the chosen status while any workflow still has it, otherwise "ALL". */
+export function activeFilter(list: Pick<WorkflowListItem, "status">[], chosen: string): string {
+  return chosen !== "ALL" && list.some((w) => w.status === chosen) ? chosen : "ALL";
+}
+
 export interface TaskView {
   taskId: string;
   title: string;

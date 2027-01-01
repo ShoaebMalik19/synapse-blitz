@@ -19,9 +19,9 @@ and leave `npm run lint`, `npm run typecheck` and `npm test` green. Checked item
 
 ## Features
 - [x] `npm run status`: add a `--json` flag for scripting
-- [ ] Dashboard: show the time since each worker's last heartbeat
+- [x] Dashboard: show the time since each worker's last heartbeat (already shown on worker cards)
 - [x] Result page: copy-to-clipboard for the final briefing
-- [ ] Workflows list: filter by status
+- [x] Workflows list: filter by status
 
 ## Maintenance
 - [x] Vitest config: use `import.meta.dirname` instead of `__dirname` (removes the Vite native-config warning)

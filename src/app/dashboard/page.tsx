@@ -9,11 +9,14 @@ import { deriveStory, StoryStepper } from "@/components/story";
 import { Badge, Button, ButtonLink, Card, CardHeader, Dot, Empty, ErrorNote, Ext, Heartbeat, Meter, Mono, Spinner, StatusBadge, cx } from "@/components/ui";
 import {
   api,
+  activeFilter,
   ApiError,
   bestRun,
+  filterByStatus,
   fmtMon,
   fmtUsdc,
   shortHash,
+  statusCounts,
   timeAgo,
   type Budget,
   type NetworkStatus,
@@ -63,6 +66,7 @@ export default function Dashboard() {
   const [netErr, setNetErr] = useState<string | null>(null);
   const [workers, setWorkers] = useState<WorkerInfo[]>([]);
   const [flows, setFlows] = useState<WorkflowListItem[] | null>(null);
+  const [flowFilter, setFlowFilter] = useState("ALL");
   const [goal, setGoal] = useState(DEFAULT_GOAL);
   const [budget, setBudget] = useState<Budget | null>(null);
   const [showBudget, setShowBudget] = useState(false);
@@ -340,8 +344,27 @@ export default function Dashboard() {
             ) : flows.length === 0 ? (
               <Empty>No workflows yet — generate your first plan above.</Empty>
             ) : (
+              <>
+              {statusCounts(flows).length > 1 && (
+                <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-1.5 border-b border-line px-4 py-2.5">
+                  {[{ status: "ALL", count: flows.length }, ...statusCounts(flows)].map(({ status, count }) => (
+                    <button
+                      key={status}
+                      type="button"
+                      aria-pressed={activeFilter(flows, flowFilter) === status}
+                      onClick={() => setFlowFilter(status)}
+                      className={cx(
+                        "rounded-[4px] border px-2 py-1 font-mono text-[11px]",
+                        activeFilter(flows, flowFilter) === status ? "border-fg bg-fg text-bg" : "border-line-strong text-dim hover:border-fg/40 hover:text-fg",
+                      )}
+                    >
+                      {status === "ALL" ? "all" : status.toLowerCase().replace(/_/g, " ")} · {count}
+                    </button>
+                  ))}
+                </div>
+              )}
               <ul className="divide-y divide-line">
-                {flows.map((f) => (
+                {filterByStatus(flows, activeFilter(flows, flowFilter)).map((f) => (
                   <li key={f.id}>
                     <Link href={`/workflows/${f.id}`} className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-fg/[0.03]">
                       <Dot s={f.status} />
@@ -375,6 +398,7 @@ export default function Dashboard() {
                   </li>
                 ))}
               </ul>
+              </>
             )}
           </Card>
 
