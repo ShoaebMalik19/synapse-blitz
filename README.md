@@ -135,6 +135,8 @@ Best run: http://localhost:3000/workflows/wf_a4198e6b7d13412b
 
 ### Configuration
 
+The main variables are below. Every variable, with its default, is listed in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+
 | Variable | Purpose |
 |---|---|
 | `SESSION_SECRET`, `OPERATOR_ACCESS_TOKEN` | operator session (random values) |

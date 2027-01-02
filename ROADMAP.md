@@ -4,6 +4,9 @@ Small, steady improvements to Synapse, one per day. Each item should be shippabl
 and leave `npm run lint`, `npm run typecheck` and `npm test` green. Checked items are done.
 
 ## Tests
+- [ ] Unit tests for `src/server/http.ts` error mapping
+- [ ] Unit tests for `formatUnits` / `toBaseUnits` in `src/server/core.ts`
+- [ ] Unit tests for `stableStringify` key ordering
 - [x] Unit tests for budget input validation (`src/server/budget-input.ts`)
 - [x] Unit tests for `src/server/verify.ts`
 - [x] Unit tests for `src/server/auth.ts` session helpers
@@ -12,6 +15,8 @@ and leave `npm run lint`, `npm run typecheck` and `npm test` green. Checked item
 - [x] Unit tests for env parsing edge cases in `src/server/env.ts`
 
 ## Fixes and hardening
+- [ ] API: reject unknown JSON fields in POST bodies (strict zod objects)
+- [ ] Session route: rate-limit failed login attempts
 - [ ] Budget: require the approval threshold to be no larger than the total x402 budget
 - [ ] API: return consistent error shapes for validation failures across routes
 - [x] Orchestrator: log a clear message when a worker lease expires
@@ -28,5 +33,5 @@ and leave `npm run lint`, `npm run typecheck` and `npm test` green. Checked item
 
 ## Docs
 - [ ] CONTRIBUTING.md with setup, scripts and test commands
-- [ ] Document every `.env.example` variable in one table
+- [x] Document every `.env.example` variable in one table (docs/CONFIGURATION.md)
 - [ ] Add a short troubleshooting section to README.md
